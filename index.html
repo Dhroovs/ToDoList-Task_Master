@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Master</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="app-header">
+                <h1><i class="fas fa-rocket"></i> TaskMaster</h1>
+                <div class="theme-toggle">
+                    <span>Light</span>
+                    <label class="switch">
+                        <input type="checkbox" id="themeSwitch">
+                        <span class="slider"></span>
+                    </label>
+                    <span>Dark</span>
+                </div>
+            </div>
+
+            <div class="views">
+                <div class="view active" data-view="inbox">
+                    <i class="fas fa-inbox"></i> Inbox
+                </div>
+                <div class="view" data-view="today">
+                    <i class="fas fa-calendar-day"></i> Today
+                </div>
+                <div class="view" data-view="habits">
+                    <i class="fas fa-fire"></i> Habits
+                </div>
+                <div class="view" data-view="matrix">
+                    <i class="fas fa-th"></i> Eisenhower
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalTasks">0</span>
+                    <span class="stat-label">Tasks</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="completedTasks">0</span>
+                    <span class="stat-label">Done</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="currentStreak">0</span>
+                    <span class="stat-label">Day Streak</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="toolbar">
+                <div class="input-container">
+                    <input type="text" id="taskInput" placeholder="Add task (try 'Meeting at 3pm tomorrow')">
+                    <button id="voiceInputBtn"><i class="fas fa-microphone"></i></button>
+                    <button id="addTaskBtn"><i class="fas fa-plus"></i> Add</button>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" id="focusModeBtn">
+                        <i class="fas fa-eye"></i> Focus
+                    </button>
+                    <button class="action-btn" id="pomodoroBtn">
+                        <i class="fas fa-clock"></i> Pomodoro
+                    </button>
+                    <div class="priority-select">
+                        <select id="prioritySelect">
+                            <option value="1">⭐ Low</option>
+                            <option value="2" selected>⭐⭐ Medium</option>
+                            <option value="3">⭐⭐⭐ High</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pomodoro-container hidden">
+                <div class="pomodoro-display">
+                    <div class="timer">25:00</div>
+                    <div class="pomodoro-controls">
+                        <button class="pomodoro-btn" id="startPomodoro">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="pomodoro-btn" id="resetPomodoro">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="pomodoro-task">
+                    Currently working on: <span id="currentPomodoroTask">No task selected</span>
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="default">Sort by</option>
+                        <option value="priority">Priority</option>
+                        <option value="dueDate">Due Date</option>
+                        <option value="energy">Energy Level</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="task-list-container">
+                <div class="matrix-view hidden">
+                    <div class="quadrant urgent-important">
+                        <h3>Urgent & Important</h3>
+                        <div class="tasks" id="quadrant1"></div>
+                    </div>
+                    <div class="quadrant not-urgent-important">
+                        <h3>Not Urgent & Important</h3>
+                        <div class="tasks" id="quadrant2"></div>
+                    </div>
+                    <div class="quadrant urgent-not-important">
+                        <h3>Urgent & Not Important</h3>
+                        <div class="tasks" id="quadrant3"></div>
+                    </div>
+                    <div class="quadrant not-urgent-not-important">
+                        <h3>Not Urgent & Not Important</h3>
+                        <div class="tasks" id="quadrant4"></div>
+                    </div>
+                </div>
+
+                <ul class="task-list" id="taskList"></ul>
+            </div>
+
+            <div class="habit-tracker hidden">
+                <h2>Daily Habits</h2>
+                <div class="habits-grid" id="habitsContainer"></div>
+                <div class="streak-display">
+                    <div class="streak-info">
+                        Current streak: <span id="streakCount">0</span> days
+                    </div>
+                    <div class="calendar-view" id="habitCalendar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
